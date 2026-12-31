@@ -4,7 +4,7 @@
 
 ## Reproduce on Linux x64
 
-Use the Starling checkout at `429cd287ee801d0243fd42ec80e64d72667fda94` and Tokenizers with this check. Install clang, zlib development headers, Python 3, curl and the .NET 10 SDKs. Set `starling` to the absolute Starling checkout path. Run from the Tokenizers root.
+Use the Starling checkout at `429cd287ee801d0243fd42ec80e64d72667fda94` and Tokenizers with this check. Install clang, zlib development headers, Python 3, curl and both exact .NET SDK versions. Starling requires 10.0.100 for packing. Tokenizers and the temporary consumer require 10.0.115. Set `starling` to the absolute Starling checkout path. Run from the Tokenizers root.
 
 ```bash
 feed=$(mktemp -d)
@@ -15,6 +15,8 @@ feed=$(mktemp -d)
         CI=true dotnet pack "$project" -c Release --no-restore -o "$feed"
 ) && tools/train/check.sh "$feed/Starlings.Generation.Abstractions.0.6.0.nupkg" "$starling"
 ```
+
+The script copies the Tokenizers `global.json` into the temporary project, records `dotnet --version` in `sdk.log` and stops before restore if the selected SDK differs from the pin. With both 10.0.115 and 10.0.116 installed, check that `sdk.log` reports `Consumer SDK 10.0.115`.
 
 The script retains a temporary consumer directory with its candidate-specific lock, restored packages, native executable and comparison logs. It creates the lock outside both repositories, forces a locked restore and checks the candidate bytes and published package digest. It verifies assets with the existing fetch script and checks both protected release fixture digests before reading them.
 

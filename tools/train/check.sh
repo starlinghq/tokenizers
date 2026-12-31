@@ -13,6 +13,15 @@ export STARLING_MODELS=$(realpath -m "${STARLING_MODELS:-$root/.models}")
 work=$(mktemp -d)
 echo "Evidence in $work"
 cd "$work"
+# The temporary project is outside the checkout, so SDK discovery starts here.
+cp "$root/global.json" .
+expected_sdk=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["sdk"]["version"])' "$root/global.json")
+actual_sdk=$(dotnet --version)
+echo "Consumer SDK $actual_sdk" | tee sdk.log
+if [[ "$actual_sdk" != "$expected_sdk" ]]; then
+    echo "Expected SDK $expected_sdk from $root/global.json, got $actual_sdk" >&2
+    exit 1
+fi
 mkdir feed
 cp "$candidate" feed/Starlings.Generation.Abstractions.0.6.0.nupkg
 cp "$root/tools/train/Consumer.csproj.in" Consumer.csproj
