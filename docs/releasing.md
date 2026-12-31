@@ -12,6 +12,8 @@ Starlings.Tokenizers ships often: a new tokenizer profile, a component that unlo
 - **Immutability.** A published version is never replaced. Any change to shipped bytes needs a new version. The release workflow pushes without `--skip-duplicate`, so publishing an existing version fails.
 - **Consumers pin.** Model packages pin the tokenizer version they were qualified with. A newer tokenizer is not automatically certified for existing model bundles.
 
+See [Starling 0.6.0 consumer evidence](starling-0.6.0.md) for the downstream verification of 0.3.6.
+
 ## Cutting a release
 
 1. In a pull request, set the version in `Directory.Build.props` and move the `Unreleased` entries in `CHANGELOG.md` under a heading `## [<version>] - <YYYY-MM-DD>`. Update the `library:` line of every profile you requalified.

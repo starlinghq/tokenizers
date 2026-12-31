@@ -10,7 +10,7 @@ Thanks for helping. Most contributions here are one of three kinds. Each has a s
 
 ## Setup
 
-You need the .NET SDK pinned in `global.json` (10.0.100 or a later patch). For the Python reference runners you also need Python 3.11 and [uv](https://docs.astral.sh/uv/).
+Install .NET SDK 10.0.115 exactly. `global.json` disables roll-forward so the SDK tools match the dependency locks. Run `dotnet --version` from the checkout to verify that it prints `10.0.115`. For the Python reference runners you also need Python 3.11 and [uv](https://docs.astral.sh/uv/).
 
 ```sh
 git clone https://github.com/starlinghq/tokenizers && cd tokenizers
